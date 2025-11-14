@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: erp-sql
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  web:
+    container_name: erp-web
+    build:
+      context: ./ERP.Web
+      dockerfile: Dockerfile
+    depends_on:
+      - sql
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=${CONNECTION_STRING}
+      - AUTO_MIGRATE=${AUTO_MIGRATE}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mssql-data:

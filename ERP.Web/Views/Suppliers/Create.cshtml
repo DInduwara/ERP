@@ -1,0 +1,88 @@
+@model ERP.Web.Models.Supplier
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Supplier</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Codev" class="control-label"></label>
+                <input asp-for="Codev" class="form-control" />
+                <span asp-validation-for="Codev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Namev" class="control-label"></label>
+                <input asp-for="Namev" class="form-control" />
+                <span asp-validation-for="Namev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Add1v" class="control-label"></label>
+                <input asp-for="Add1v" class="form-control" />
+                <span asp-validation-for="Add1v" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Addv" class="control-label"></label>
+                <input asp-for="Addv" class="form-control" />
+                <span asp-validation-for="Addv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cityv" class="control-label"></label>
+                <input asp-for="Cityv" class="form-control" />
+                <span asp-validation-for="Cityv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Statev" class="control-label"></label>
+                <input asp-for="Statev" class="form-control" />
+                <span asp-validation-for="Statev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Countryv" class="control-label"></label>
+                <input asp-for="Countryv" class="form-control" />
+                <span asp-validation-for="Countryv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Phonev" class="control-label"></label>
+                <input asp-for="Phonev" class="form-control" />
+                <span asp-validation-for="Phonev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Mobilev" class="control-label"></label>
+                <input asp-for="Mobilev" class="form-control" />
+                <span asp-validation-for="Mobilev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Faxv" class="control-label"></label>
+                <input asp-for="Faxv" class="form-control" />
+                <span asp-validation-for="Faxv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Commentsv" class="control-label"></label>
+                <input asp-for="Commentsv" class="form-control" />
+                <span asp-validation-for="Commentsv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UpdatedAt" class="control-label"></label>
+                <input asp-for="UpdatedAt" class="form-control" />
+                <span asp-validation-for="UpdatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
